@@ -15,14 +15,21 @@ erDiagram
         string equipment_category "設備カテゴリ"
         string equipment_name "設備名"
         string equipment_id "設備管理番号"
+        string operating_status_at_occurrence "発生時稼働状態"
+        date operation_required_date "稼働必要日"
         string trouble_detail "トラブル内容"
         string priority "優先度"
         string status "ステータス"
-        user manager "管理担当者"
-        user assignee "対応担当者"
+        user supervisor "担当上長"
+        user responder "対応者"
         date due_date "対応予定日"
         string response_detail "対応内容"
-        date completed_date "完了日"
+        string response_type "対応区分"
+        string hold_reason "計画保留理由"
+        date review_date "再確認日"
+        string supervisor_comment "上長コメント・方針"
+        date completed_date "作業完了日"
+        datetime closed_at "クローズ日時"
         number cost "費用"
     }
 ```
@@ -55,8 +62,15 @@ erDiagram
         date occurred_date "発生日"
         string priority "優先度"
         string status "ステータス"
-        user assignee "対応担当者"
-        date completed_date "完了日"
+        user supervisor "担当上長"
+        user responder "対応者"
+        string response_type "対応区分"
+        date operation_required_date "稼働必要日"
+        string hold_reason "計画保留理由"
+        date review_date "再確認日"
+        string supervisor_comment "上長コメント・方針"
+        date completed_date "作業完了日"
+        datetime closed_at "クローズ日時"
         number cost "費用"
     }
 
@@ -93,7 +107,7 @@ erDiagram
 
 | 関連レコード | 表示条件 | 表示項目 |
 | --- | --- | --- |
-| トラブル履歴 | 設備マスタ.設備管理番号 = 設備トラブル管理.設備管理番号 | 発生日、件名、優先度、ステータス、完了日、費用 |
+| トラブル履歴 | 設備マスタ.設備管理番号 = 設備トラブル管理.設備管理番号 | 発生日、件名、優先度、ステータス、作業完了日、クローズ日時、費用 |
 | 点検履歴 | 設備マスタ.設備管理番号 = 定期点検管理.設備管理番号 | 点検日、点検結果、次回点検日 |
 
 ## 設計方針
@@ -102,4 +116,4 @@ erDiagram
 - 設備管理番号の運用が定着したら設備マスタを追加する
 - 業者依頼が増えたら業者マスタを追加する
 - 集計したい軸は、文字列ではなくドロップダウン項目にする
-- 取り下げや重複は削除せず、ステータスで履歴を残す
+- 誤登録や重複は削除せず、上長が「対応不要」と判断して履歴を残す
