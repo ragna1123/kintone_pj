@@ -24,6 +24,7 @@ erDiagram
         user responder "対応者"
         date due_date "対応予定日"
         string response_detail "対応内容"
+        string responding_manufacturer "対応メーカー"
         string response_type "対応区分"
         string hold_reason "計画保留理由"
         date review_date "再確認日"
@@ -115,5 +116,6 @@ erDiagram
 - 最初からアプリを分けすぎず、単体アプリで運用を始める
 - 設備管理番号の運用が定着したら設備マスタを追加する
 - 業者依頼が増えたら業者マスタを追加する
+- 対応メーカーは初期はドロップダウンとし、連絡先、保証、保守契約、対応設備を管理する段階でマスタ化する
 - 集計したい軸は、文字列ではなくドロップダウン項目にする
 - 誤登録や重複は削除せず、上長が「対応不要」と判断して履歴を残す
